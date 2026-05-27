@@ -460,8 +460,9 @@ SOUTH_AMERICA = [
 
 @st.cache_data(show_spinner="LOADING ACLED DATA FEED...")
 def load_data():
-    # ── Ajustá esta ruta ──────────────────────────────────────────────────────
-    file_path = r"C:\Users\msi\OneDrive\Desktop\CEO\Mision_2\Latin-America-the-Caribbean_aggregated_data_up_to_week_of-2026-05-09.xlsx"
+# ── Ajustá esta ruta ──────────────────────────────────────────────────────
+    import os
+    file_path = os.path.join(os.path.dirname(__file__), "Latin-America-the-Caribbean_aggregated_data_up_to_week_of-2026-05-09.xlsx")
     # ─────────────────────────────────────────────────────────────────────────
     df = pd.read_excel(file_path)
     df.columns = df.columns.str.strip().str.upper()
